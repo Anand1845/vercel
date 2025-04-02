@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
         pathname: "/vgseven/**",
       },
     ],
+    domains: ["fakestoreapi.com"],
   },
 };
 

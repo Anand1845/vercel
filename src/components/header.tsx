@@ -1,15 +1,29 @@
 "use client";
-// import { ToastContainer, toast } from "react-toastify";
-// import { CartCards } from "./cart-cards";
 import { DataContext } from "@/providers/context-api";
 import { useQuery } from "@tanstack/react-query";
 import { Heart, Search, ShoppingCart } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useContext, useState } from "react";
+// import { ToastContainer, toast } from "react-toastify";
+import { CartCards } from "./cart-cards";
 import { getData } from "./service";
 // import { Button, Theme } from "@radix-ui/themes";
+interface Rating {
+  rate: number;
+  count: number;
+}
 
+interface Product {
+  id: number;
+  price: number;
+  rating: Rating;
+  title: string;
+  image: string;
+  category: string;
+  description: string;
+}
 export const Header = () => {
   const { cartItem, wishCount, cartCount } = useContext(DataContext);
   const [toggleCart, setToggleCart] = useState(false);
@@ -31,11 +45,11 @@ export const Header = () => {
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error...</div>;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchquery.trim()) return;
 
-    const filtered = data?.filter((product) =>
+    const filtered = data?.filter((product: Product) =>
       product.title.toLowerCase().includes(searchquery.toLowerCase())
     );
 
@@ -52,10 +66,12 @@ export const Header = () => {
       <nav className="flex w-full items-center justify-between px-4 py-4">
         <ul className="ml-0 hidden items-center gap-6 md:flex">
           <Link href="/">
-            <img
-              src="Adidas.png"
+            <Image
+              src="/Adidas.png"
               alt="logo"
               className="h-10 w-10 rounded-2xl"
+              width={40}
+              height={40}
             />
           </Link>
           <Link
@@ -126,7 +142,7 @@ export const Header = () => {
               onClick={changeToggle}
               className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-black border-solid text-black dark:border-white dark:text-white"
             >
-              <ShoppingCart />
+              <ShoppingCart className="text-foreground" />
             </button>
           </div>
 

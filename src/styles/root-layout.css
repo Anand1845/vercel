@@ -46,3 +46,16 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-carousel {
+  animation: marquee 30s linear infinite;
+}
