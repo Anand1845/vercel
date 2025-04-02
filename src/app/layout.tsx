@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import "@/styles/root-layout.css";
+import { FootNavBar } from "@/components/foot-navbar";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import { fonts } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
+import { MyProvider } from "@/providers/context-api";
+import QueryProvider from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme";
 
 export const metadata: Metadata = {
@@ -74,7 +79,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <MyProvider>
+            <QueryProvider>
+              <Header />
+              {children}
+              <FootNavBar />
+              <Footer />
+            </QueryProvider>
+          </MyProvider>
         </ThemeProvider>
       </body>
     </html>
