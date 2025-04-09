@@ -22,8 +22,8 @@ export const Carouselobj = () => {
     description: string;
   }
   return (
-    <section className="w-full overflow-x-auto pb-4">
-      <ul className="flex animate-carousel items-center justify-center gap-5">
+    <section className="w-full overflow-x-auto bg-accent text-foreground">
+      <ul className="flex animate-carousel items-center justify-center gap-5 py-6">
         {data?.map((item: item) => (
           <Carousel obj={item} key={item.id} />
         ))}

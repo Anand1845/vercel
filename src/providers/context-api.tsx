@@ -29,6 +29,8 @@ interface DataContextType {
   setWishCount: React.Dispatch<React.SetStateAction<number>>;
   cartCount: number;
   setCartCount: React.Dispatch<React.SetStateAction<number>>;
+  email: string;
+  setEmail: React.Dispatch<React.SetStateAction<string>>;
   result: Item[];
   setResult: React.Dispatch<React.SetStateAction<Item[]>>;
 }
@@ -46,6 +48,8 @@ export const DataContext = createContext<DataContextType>({
   setWishCount: () => {},
   cartCount: 0,
   setCartCount: () => {},
+  email: "",
+  setEmail: () => {},
   result: [],
   setResult: () => {},
 });
@@ -61,6 +65,7 @@ export const MyProvider: React.FC<MyProviderProps> = ({ children }) => {
   const [remove, setRemove] = useState<number>(0);
   const [wishCount, setWishCount] = useState<number>(0);
   const [cartCount, setCartCount] = useState<number>(0);
+  const [email, setEmail] = useState<string>("");
   const [result, setResult] = useState<Item[]>([]);
 
   return (
@@ -78,6 +83,8 @@ export const MyProvider: React.FC<MyProviderProps> = ({ children }) => {
         setWishCount,
         cartCount,
         setCartCount,
+        email,
+        setEmail,
         result,
         setResult,
       }}

@@ -1,39 +1,39 @@
 import type { Metadata } from "next";
 import "@/styles/root-layout.css";
-import { FootNavBar } from "@/components/foot-navbar";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { fonts } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
+import ClientProvider from "@/providers/client-provider";
 import { MyProvider } from "@/providers/context-api";
 import QueryProvider from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme";
 
 export const metadata: Metadata = {
-  title: "Next Essential | Elementary",
+  title: "ABT | Store",
   description:
-    "Next Essential - An Essential Template to get started with Next.js application with all the essentials included...",
+    "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
   icons: {
     icon: "favicon.png",
   },
   openGraph: {
-    title: "Next Essential | Elementary",
+    title: "ABT | Store",
     description:
-      "Next Essential - An Essential Template to get started with Next.js application with all the essentials included...",
+      "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
     url: "https://elementary.vgseven.com",
-    siteName: "Next Essential | Elementary",
+    siteName: "ABT | Store",
     images: [
       {
         url: "https://odouepjkxheu5esn.public.blob.vercel-storage.com/vgseven/vgseven-banner.png",
         width: 800,
         height: 600,
-        alt: "Next Essential",
+        alt: "ABT | Store",
       },
       {
         url: "https://odouepjkxheu5esn.public.blob.vercel-storage.com/vgseven/vgseven-banner.png",
         width: 1800,
         height: 1600,
-        alt: "Next Essential",
+        alt: "ABT | Store",
       },
     ],
     locale: "en_US",
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next Essential | Elementary",
+    title: "ABT | Store",
     description:
-      "Next Essential - An Essential Template to get started with Next.js application with all the essentials included...",
+      "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
     images: [
       "https://odouepjkxheu5esn.public.blob.vercel-storage.com/vgseven/vgseven-banner.png",
     ],
@@ -81,10 +81,11 @@ export default function RootLayout({
         >
           <MyProvider>
             <QueryProvider>
-              <Header />
-              {children}
-              <FootNavBar />
-              <Footer />
+              <ClientProvider>
+                <Header />
+                {children}
+                <Footer />
+              </ClientProvider>
             </QueryProvider>
           </MyProvider>
         </ThemeProvider>

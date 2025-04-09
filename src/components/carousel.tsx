@@ -34,7 +34,7 @@ export const Carousel: React.FC<{ obj: Product }> = ({ obj }) => {
       className="relative aspect-square h-[30vh] max-h-[275px] w-2/3 max-w-[475px] flex-none md:w-1/3"
     >
       <Link href="/selected" className="relative block h-full w-full">
-        <div className="relative mt-4 flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-200 bg-white hover:border-blue-600 dark:border-neutral-800 dark:bg-black">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-700 bg-background hover:border-blue-600">
           <Image
             className="relative h-full w-full object-contain duration-300 hover:scale-105"
             src={obj?.image}
@@ -42,13 +42,13 @@ export const Carousel: React.FC<{ obj: Product }> = ({ obj }) => {
             width={200}
             height={200}
           />
-          <div className="absolute bottom-0 left-0 flex w-full items-center px-4 pb-4">
-            <div className="flex items-center rounded-full border p-1 font-semibold text-black text-xs">
-              <h3 className="mx-3 line-clamp-2">Acme products</h3>
-              <p className="rounded-full bg-[#2563eb] p-[.4rem]">
-                ${obj?.price} USD
-              </p>
-            </div>
+          <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
+            <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
+              ABT products
+            </h3>
+            <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
+              ${obj?.price} USD
+            </p>
           </div>
         </div>
       </Link>

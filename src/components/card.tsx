@@ -17,8 +17,10 @@ export const Card: React.FC<CardProps> = ({ title, img, price }) => {
           width={200}
           height={200}
         />
-        <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 bg-white p-2">
-          <h3 className="text-pretty font-semibold text-sm">{title}</h3>
+        <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
+          <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
+            {title}
+          </h3>
           <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
             ${price} USD
           </p>
