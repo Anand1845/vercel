@@ -2,6 +2,7 @@
 import { getData } from "@/components/service";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ProductCard } from "../productcard";
 
 interface Rating {
@@ -19,31 +20,19 @@ interface Product {
   description: string;
 }
 
-export const Jewelery = ({ slug }: { slug: string }) => {
+export const SearchResult = ({ slug }: { slug: string }) => {
+  const searchParams = useSearchParams();
+  const sort = searchParams.get("sort") || "relevance";
+  console.log(sort);
   const router = useRouter();
 
   const { data, isLoading, error } = useQuery<Product[]>({
-    queryKey: ["products"],
+    queryKey: ["products", slug],
     queryFn: getData,
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error loading products</p>;
-
-  const productsArray = Array.isArray(data) ? data : [];
-
-  const filterProd = productsArray.filter((product) => {
-    const slugifiedSlug = slugify(slug.toLowerCase());
-
-    return (
-      slugify(product.category.toLowerCase()).includes(slugifiedSlug) ||
-      slugify(product.title.toLowerCase()).includes(slugifiedSlug) ||
-      slugify(product.description.toLowerCase()).includes(slugifiedSlug)
-    );
-  });
-
-  function slugify(text: string) {
-    return text
+  const slugify = (text: string) =>
+    text
       .toLowerCase()
       .replace(/'/g, "")
       .replace(/\s+/g, "-")
@@ -51,6 +40,30 @@ export const Jewelery = ({ slug }: { slug: string }) => {
       .replace(/\-\-+/g, "-")
       .replace(/^-+/, "")
       .replace(/-+$/, "");
+
+  const filterProd =
+    Array.isArray(data) && data.length > 0
+      ? data.filter((product) => {
+          const slugifiedSlug = slugify(slug);
+          return (
+            slugify(product.category).includes(slugifiedSlug) ||
+            slugify(product.title).includes(slugifiedSlug) ||
+            slugify(product.description).includes(slugifiedSlug)
+          );
+        })
+      : [];
+
+  const sortedProducts = [...filterProd];
+
+  if (sort === "price-asc") {
+    sortedProducts.sort((a, b) => a.price - b.price);
+    console.log("called");
+  } else if (sort === "price-dec") {
+    sortedProducts.sort((a, b) => b.price - a.price);
+  } else if (sort === "latest-dec") {
+    sortedProducts.reverse();
+  } else if (sort === "trending-dec") {
+    sortedProducts.sort((a, b) => b.rating.count - a.rating.count);
   }
 
   const handleCategoryChange = (
@@ -59,6 +72,18 @@ export const Jewelery = ({ slug }: { slug: string }) => {
     router.push(`/search/${event.target.value}`);
   };
 
+  if (isLoading)
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+      </div>
+    );
+
+  if (error)
+    return <p className="text-center text-red-500">Error loading products</p>;
+  const handlesubmit = (_e: React.FormEvent) => {
+    // e.preventDefault()
+  };
   return (
     <div className="flex min-h-screen flex-col bg-accent text-foreground">
       <section className="mx-auto inline w-[98%] sm:block md:hidden">
@@ -84,18 +109,26 @@ export const Jewelery = ({ slug }: { slug: string }) => {
 
       {/* Products Grid */}
       <main className="flex-grow px-4 py-8">
-        {filterProd.length > 0 ? (
+        {sortedProducts.length > 0 ? (
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {filterProd.map((product) => (
+            {sortedProducts.map((product) => (
               <div key={product.id}>
                 <ProductCard data={product} />
               </div>
             ))}
           </div>
         ) : (
-          <p>No products available</p>
+          <p className="text-center">
+            No products available for "{slug.replace(/-/g, " ")}"
+          </p>
         )}
       </main>
+      <form method="get">
+        <input type="text" />
+        <button type="submit" onClick={handlesubmit}>
+          submit
+        </button>
+      </form>
     </div>
   );
 };

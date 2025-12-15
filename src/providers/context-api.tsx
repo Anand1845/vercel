@@ -23,6 +23,8 @@ interface DataContextType {
   setWishItem: React.Dispatch<React.SetStateAction<Item[]>>;
   cartItem: Item[];
   setCartItem: React.Dispatch<React.SetStateAction<Item[]>>;
+  sortItem: Item[];
+  setSortItem: React.Dispatch<React.SetStateAction<Item[]>>;
   remove: number;
   setRemove: React.Dispatch<React.SetStateAction<number>>;
   wishCount: number;
@@ -42,6 +44,8 @@ export const DataContext = createContext<DataContextType>({
   setWishItem: () => {},
   cartItem: [],
   setCartItem: () => {},
+  sortItem: [],
+  setSortItem: () => {},
   remove: 0,
   setRemove: () => {},
   wishCount: 0,
@@ -62,6 +66,7 @@ export const MyProvider: React.FC<MyProviderProps> = ({ children }) => {
   const [item, setItem] = useState<Item | null>(null);
   const [wishItem, setWishItem] = useState<Item[]>([]);
   const [cartItem, setCartItem] = useState<Item[]>([]);
+  const [sortItem, setSortItem] = useState<Item[]>([]);
   const [remove, setRemove] = useState<number>(0);
   const [wishCount, setWishCount] = useState<number>(0);
   const [cartCount, setCartCount] = useState<number>(0);
@@ -77,6 +82,8 @@ export const MyProvider: React.FC<MyProviderProps> = ({ children }) => {
         setWishItem,
         cartItem,
         setCartItem,
+        sortItem,
+        setSortItem,
         remove,
         setRemove,
         wishCount,

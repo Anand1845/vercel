@@ -10,14 +10,14 @@ import QueryProvider from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme";
 
 export const metadata: Metadata = {
-  title: "ABT | Store",
+  title: "MY | Store",
   description:
     "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
   icons: {
     icon: "favicon.png",
   },
   openGraph: {
-    title: "ABT | Store",
+    title: "MY | Store",
     description:
       "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
     url: "https://elementary.vgseven.com",
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
         url: "https://odouepjkxheu5esn.public.blob.vercel-storage.com/vgseven/vgseven-banner.png",
         width: 800,
         height: 600,
-        alt: "ABT | Store",
+        alt: "MY | Store",
       },
       {
         url: "https://odouepjkxheu5esn.public.blob.vercel-storage.com/vgseven/vgseven-banner.png",
         width: 1800,
         height: 1600,
-        alt: "ABT | Store",
+        alt: "MY | Store",
       },
     ],
     locale: "en_US",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ABT | Store",
+    title: "MY | Store",
     description:
       "ABT | Store - An Essential Template to get started with Next.js application with all the essentials included...",
     images: [

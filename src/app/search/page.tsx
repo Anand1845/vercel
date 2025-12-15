@@ -1,11 +1,17 @@
+import { Suspense } from "react";
 import { Allpage } from "./allpage";
 
-const page = () => {
+const Page = () => {
+  function SearchBarFallback() {
+    return <>placeholder</>;
+  }
   return (
     <div className="w-full">
-      <Allpage />
+      <Suspense fallback={<SearchBarFallback />}>
+        <Allpage />
+      </Suspense>
     </div>
   );
 };
 
-export default page;
+export default Page;

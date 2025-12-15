@@ -9,6 +9,7 @@ export const Footer = () => {
     pathname === "/signup" ||
     pathname === "/login" ||
     pathname === "/forgot-password" ||
+    pathname.startsWith("/dashboard") ||
     pathname === "/reset-password" ||
     pathname === "/verify-otp"
   ) {
@@ -16,7 +17,7 @@ export const Footer = () => {
   }
   return (
     <>
-      <FootNavBar />
+      <FootNavBar/>
       <div className="flex w-full flex-col items-center border-neutral-200 border-t bg-accent px-4 py-6 text-foreground md:flex-row dark:border-neutral-700">
         <div className="ml-20">
           <p className="text-center text-neutral-500 text-sm dark:text-neutral-400">

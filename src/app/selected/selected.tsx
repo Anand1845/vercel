@@ -1,13 +1,8 @@
 // import {Info} from "./info"
-// export const Selected = ({ item }) => {
+// export const Selected = () => {
 
 //   let obj;
-//   let row;
-//   for (row of item) {
-//     if (row.id === stObj?.id) {
-//       obj = row;
-//     }
-//   }
+
 //   let saved:string|null;
 //   saved = JSON.parse(localStorage.getItem("saved_items")) || null;
 //   if (saved === null) {

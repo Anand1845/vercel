@@ -45,6 +45,7 @@ export const Header = () => {
     pathname === "/login" ||
     pathname === "/verify-otp" ||
     pathname === "/forgot-password" ||
+    pathname.startsWith("/dashboard") ||
     pathname === "/reset-password"
   ) {
     return null;
@@ -58,7 +59,7 @@ export const Header = () => {
             <SheetTrigger className="md:hidden">
               <div className="px-2 pt-2">
                 <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-foreground text-foreground">
-                  <Menu />
+                  <Menu/>
                 </div>
               </div>
             </SheetTrigger>
@@ -99,7 +100,7 @@ export const Header = () => {
                 <span>&#9650;</span>
               </div>
               <h1 className="font-semibold text-foreground text-sm">
-                ABT STORE
+                VERCEL STORE
               </h1>
             </div>
           </Link>
@@ -110,7 +111,7 @@ export const Header = () => {
             <Link href="/search/electronics">Electronics</Link>
           </div>
 
-          <div className="ml-auto hidden w-1/3 items-center rounded-full border px-4 py-2 md:flex">
+          <div className="ml-auto hidden w-1/3 items-center rounded-xl border px-4 py-2 md:flex">
             <form className="flex w-full items-center" onSubmit={handleSubmit}>
               <input
                 type="text"

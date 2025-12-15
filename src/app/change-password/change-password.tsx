@@ -34,7 +34,7 @@ const formSchema = z
     message: "Passwords do not match",
     path: ["confirm"],
   });
-
+  
 type FormSchema = z.infer<typeof formSchema>;
 
 export function ChangePass() {

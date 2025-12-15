@@ -1,58 +1,51 @@
-import Link from "next/link";
+"use client";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export function Collections() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const sort = searchParams.get("sort") || "";
+
+  const categories = [
+    { name: "All", slug: "" },
+    { name: "Mens clothing", slug: "mens-clothing" },
+    { name: "Womens clothing", slug: "womens-clothing" },
+    { name: "Electronics", slug: "electronics" },
+    { name: "Jewelery", slug: "jewelery" },
+    { name: "Jackets", slug: "jackets" },
+    { name: "Kids", slug: "kids" },
+    { name: "Pets", slug: "pets" },
+    { name: "Shirts", slug: "shirts" },
+    { name: "Stickers", slug: "stickers" },
+  ];
+
+  const currentSlug = pathname?.split("/")[2] || "";
+
+  const handleCategoryClick = (slug: string) => {
+    const path = slug ? `/search/${slug}` : "/search";
+    const url = sort ? `${path}?sort=${sort}` : path;
+    router.push(url);
+  };
+
   return (
     <section className="hidden w-[12%] bg-accent px-4 md:block">
       <p className="text-gray-400 text-xs">Collections</p>
       <ul>
-        <Link href="/search">
-          <li className="cursor-pointer pt-2 text-sm">All</li>
-        </Link>
-        <Link href="/search/mens-clothing">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Mens clothing
+        {categories.map((cat) => (
+          // biome-ignore lint/a11y/useKeyWithClickEvents: <explanation>
+          <li
+            key={cat.slug}
+            onClick={() => handleCategoryClick(cat.slug)}
+            className={`cursor-pointer pt-2 text-sm transition-all ${
+              currentSlug === cat.slug
+                ? "underline underline-offset-4"
+                : "hover:underline hover:underline-offset-3"
+            }`}
+          >
+            {cat.name}
           </li>
-        </Link>
-        <Link href="/search/womens-clothing">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Womens clothing
-          </li>
-        </Link>
-        <Link href="/search/electronics">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Electronics
-          </li>
-        </Link>
-        <Link href="/search/jewelery">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Jewelery
-          </li>
-        </Link>
-        <Link href="/search/jackets">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Jackets
-          </li>
-        </Link>
-        <Link href="/search/kids">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Kids
-          </li>
-        </Link>
-        <Link href="/search/pets">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Pets
-          </li>
-        </Link>
-        <Link href="/search/shirts">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Shirts
-          </li>
-        </Link>
-        <Link href="/search/stickers">
-          <li className="cursor-pointer pt-2 text-sm hover:underline hover:underline-offset-3">
-            Stickers
-          </li>
-        </Link>
+        ))}
       </ul>
     </section>
   );

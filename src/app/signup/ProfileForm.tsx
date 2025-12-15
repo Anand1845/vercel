@@ -23,6 +23,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { Toaster, toast } from "sonner";
 import { z } from "zod";
 
 const phoneValidation = /^91[6789]\d{9}$/;
@@ -58,8 +59,8 @@ export function ProfileForm() {
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      first_name: "",
-      last_name: "",
+      first_name: "John",
+      last_name: "Doe",
       email: "",
       mobile: "",
       passwords: "",
@@ -75,7 +76,7 @@ export function ProfileForm() {
     const formattedDate = values.date_of_birth.replace(/-/g, "/");
 
     try {
-      await api.post("/register/", {
+      const responce = await api.post("/register/", {
         first_name: values.first_name,
         last_name: values.last_name,
         email: values.email,
@@ -84,14 +85,16 @@ export function ProfileForm() {
         gender: values.gender,
         date_of_birth: formattedDate,
       });
-
+      toast(responce.data.message);
       router.push("/verify-otp");
       // biome-ignore lint/suspicious/noExplicitAny: <explanation>
     } catch (error: any) {
-      console.error(
-        "Registration error:",
-        error.response?.data || error.message
-      );
+      // console.error(
+      //   "Registration error:",
+      //   error.response?.data || error.message
+      // );
+      toast(error.response.data.message);
+      // console.log(error.response.data.message)
     }
   }
 
@@ -241,6 +244,7 @@ export function ProfileForm() {
           <Button type="submit">Submit</Button>
         </form>
       </Form>
+      <Toaster position="top-center" />
     </>
   );
 }

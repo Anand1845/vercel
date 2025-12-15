@@ -1,5 +1,6 @@
 "use client";
 import { Carouselobj } from "@/components/carouselobj";
+import Loader from "@/components/loader";
 import { getData } from "@/components/service";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
@@ -16,7 +17,11 @@ export function Homecard() {
   });
 
   if (isLoading)
-    return <div className="mt-10 text-center text-xl">Loading...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader />
+      </div>
+    );
   if (error)
     return (
       <div className="text-center text-lg text-red-500">
@@ -49,7 +54,7 @@ export function Homecard() {
               />
               <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
                 <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
-                  ABT products
+                  Bag products
                 </h3>
                 <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
                   ${product1?.price} USD
@@ -71,7 +76,7 @@ export function Homecard() {
               />
               <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
                 <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
-                  ABT products
+                  Shirt products
                 </h3>
                 <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
                   ${product2?.price} USD
@@ -93,7 +98,7 @@ export function Homecard() {
               />
               <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
                 <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
-                  ABT products
+                  Jacket products 
                 </h3>
                 <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
                   ${product3?.price} USD

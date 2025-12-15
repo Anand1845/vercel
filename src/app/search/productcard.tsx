@@ -23,7 +23,7 @@ export const ProductCard: React.FC<Product> = ({ data }) => {
   return (
     <div className="relative m-auto aspect-square h-auto max-h-[275px] w-[100%] flex-none">
       <Link className="relative block h-full w-full" href="/">
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-800 bg-background hover:border-blue-600">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-neutral-200 bg-background hover:border-blue-600">
           <Image
             className="relative h-full w-full object-contain duration-300 hover:scale-105"
             src={data?.image}

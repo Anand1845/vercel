@@ -1,5 +1,5 @@
 import axios from "axios";
-const url = "https://09fe-103-200-214-122.ngrok-free.app/app/";
+const url = "https://15a8-2401-4900-acad-a370-c97d-6c9b-9842-5936.ngrok-free.app/app/";
 
 export const api = axios.create({
   baseURL: url,

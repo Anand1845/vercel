@@ -1,5 +1,5 @@
+import { Sort } from "./[slug]/sortby";
 import { Collections } from "./collections";
-import { Sort } from "./sortby";
 
 const layout = ({
   children,

@@ -26,7 +26,7 @@ export const FootNavBar = () => {
             <Link href="/shipping">Shipping and Return Policy</Link>
           </li>
           <li className="block p-2 hover:text-neutral-800 hover:underline md:inline dark:hover:text-neutral-200">
-            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/privacy">Privancy Policy</Link>
           </li>
           <li className="block p-2 hover:text-neutral-800 hover:underline md:inline dark:hover:text-neutral-200">
             <Link href="/faq">FAQ</Link>

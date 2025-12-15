@@ -44,7 +44,7 @@ export const Carousel: React.FC<{ obj: Product }> = ({ obj }) => {
           />
           <div className="absolute bottom-2 left-4 mr-4 flex h-[40px] flex-row justify-around gap-2 rounded-full border border-gray-200 p-2 backdrop-blur-md dark:bg-black/70">
             <h3 className="line-clamp-1 text-pretty font-semibold text-sm">
-              ABT products
+              Vercel products
             </h3>
             <p className="flex flex-none items-center rounded-full bg-blue-600 p-1 font-semibold text-white text-xs">
               ${obj?.price} USD

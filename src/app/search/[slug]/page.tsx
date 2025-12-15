@@ -1,11 +1,17 @@
-import { Jewelery } from "./jewelery";
+import { SearchResult } from "./search-result";
 
-const page = ({ params }: { params: { slug: string } }) => {
+interface PageProps {
+  params: {
+    slug: string;
+  };
+}
+
+const Page = async ({ params }: PageProps) => {
   return (
     <div className="w-full">
-      <Jewelery slug={params.slug} />
+      <SearchResult slug={params.slug} />
     </div>
   );
 };
 
-export default page;
+export default Page;
